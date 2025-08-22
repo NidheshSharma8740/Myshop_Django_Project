@@ -1,0 +1,16 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Order {{ product.name }}</title></head>
+<body>
+  <h2>Order: {{ product.name }}</h2>
+  <p>Price: ₹{{ product.price }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <label>Quantity:</label>
+    <input type="number" name="quantity" min="1" value="1">
+    <button type="submit">Calculate Amount</button>
+  </form>
+  <p><a href="{% url 'product_list' %}">Back</a></p>
+</body>
+</html>

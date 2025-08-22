@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Products</title></head>
+<body>
+  <h1>Products</h1>
+  <ul>
+    {% for product in products %}
+      <li>
+        {{ product.name }} - ₹{{ product.price }}
+        <a href="{% url 'create_order_item' product.id %}">Order</a>
+      </li>
+    {% empty %}
+      <li>No products yet. Add some in /admin.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
